@@ -1,6 +1,6 @@
 <script setup>
 function loginWithGoogle() {
-  window.location.href("")
+  window.location.href = "http://localhost:9001/oauth2/authorization/google";
 }
 
 </script>

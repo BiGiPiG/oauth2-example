@@ -1,12 +1,38 @@
 <script setup>
+import router from "@/router.js";
 
+const logout = async () => {
+  try {
+    const response = await fetch('http://localhost:9001/api/auth/logout', {
+      method: 'POST',
+      credentials: 'include'
+    })
+
+    if (response.ok) {
+      console.log('Logout successful on server')
+    } else {
+      console.warn('Server logout returned non-OK status')
+    }
+  } catch (error) {
+    console.error('Logout request failed:', error)
+  } finally {
+    clearClientState()
+    await router.push('/login')
+  }
+}
+
+const clearClientState = () => {
+  localStorage.clear()
+  sessionStorage.clear()
+  console.log('Cookies and storage cleared')
+}
 </script>
 
 <template>
   <div class="logout-container">
-    <RouterLink to="/login" class="logout-button">
+    <button @click="logout" class="logout-button">
       Logout
-    </RouterLink>
+    </button>
   </div>
 </template>
 

@@ -10,7 +10,7 @@
 
 server/.gitattributes
 server/HELP.md
-/target/
+server/target/
 server/.mvn/
 
 ### STS ###

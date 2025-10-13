@@ -17,7 +17,7 @@ const router = createRouter({
 router.beforeEach(async (to, from, next) => {
     if (to.meta.requiresAuth) {
         try {
-            const response = await fetch('http://localhost:9001/api/user', {
+            const response = await fetch('http://localhost:8080/api/user', {
                 credentials: 'include'
             })
 

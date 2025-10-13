@@ -3,7 +3,7 @@ import router from "@/router.js";
 
 const logout = async () => {
   try {
-    const response = await fetch('http://localhost:9001/api/auth/logout', {
+    const response = await fetch('http://localhost:8080/api/auth/logout', {
       method: 'POST',
       credentials: 'include'
     })

@@ -1,0 +1,18 @@
+services:
+    server:
+      build: ./server
+      ports:
+        - "8080:8080"
+      container_name: server
+      networks:
+        - oauth-net
+    client:
+      build: ./client
+      ports:
+        - "5173:5173"
+      container_name: client
+      networks:
+        - oauth-net
+
+networks:
+  oauth-net:
